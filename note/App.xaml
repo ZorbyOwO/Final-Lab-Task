@@ -1,0 +1,52 @@
+﻿<?xml version = "1.0" encoding = "UTF-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="note.App">
+    <Application.Resources>
+        <ResourceDictionary>
+            <!-- Green Color Palette -->
+            <Color x:Key="PrimaryGreen">#2E7D32</Color>
+            <Color x:Key="LightGreen">#66BB6A</Color>
+            <Color x:Key="DarkGreen">#1B5E20</Color>
+            <Color x:Key="AccentGreen">#81C784</Color>
+            <Color x:Key="White">#FFFFFF</Color>
+            <Color x:Key="LightGray">#F5F5F5</Color>
+            <Color x:Key="DarkGray">#333333</Color>
+            <Color x:Key="Red">#E53935</Color>
+            <Color x:Key="MediumGray">#999999</Color>
+
+            <!-- Label Styles -->
+            <Style x:Key="Headline" TargetType="Label">
+                <Setter Property="FontSize" Value="24" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="TextColor" Value="{StaticResource PrimaryGreen}" />
+            </Style>
+
+            <Style x:Key="SubHeadline" TargetType="Label">
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="TextColor" Value="{StaticResource PrimaryGreen}" />
+            </Style>
+
+            <!-- Button Styles -->
+            <Style TargetType="Button">
+                <Setter Property="TextColor" Value="{StaticResource White}" />
+                <Setter Property="BackgroundColor" Value="{StaticResource PrimaryGreen}" />
+                <Setter Property="Padding" Value="10,10" />
+                <Setter Property="CornerRadius" Value="8" />
+                <Setter Property="FontAttributes" Value="Bold" />
+            </Style>
+
+            <!-- Entry Styles -->
+            <Style TargetType="Entry">
+                <Setter Property="TextColor" Value="{StaticResource DarkGray}" />
+                <Setter Property="PlaceholderColor" Value="{StaticResource MediumGray}" />
+            </Style>
+
+            <!-- Editor Styles -->
+            <Style TargetType="Editor">
+                <Setter Property="TextColor" Value="{StaticResource DarkGray}" />
+                <Setter Property="PlaceholderColor" Value="{StaticResource MediumGray}" />
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

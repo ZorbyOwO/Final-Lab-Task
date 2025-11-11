@@ -1,0 +1,111 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:note="clr-namespace:note.Models"
+    x:Class="note.MainPage"
+    Title="My Notes"
+    BackgroundColor="{StaticResource LightGray}">
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="15" RowSpacing="10">
+        <!-- Header Section -->
+        <StackLayout Grid.Row="0" Spacing="10">
+            <Label
+                FontSize="28"
+                FontAttributes="Bold"
+                Text="Create Note"
+                TextColor="{StaticResource PrimaryGreen}" />
+
+            <Entry
+                Placeholder="Note Title"
+                Text="{Binding CurrentNote.Title}"
+                BackgroundColor="{StaticResource White}"
+                TextColor="{StaticResource DarkGray}"
+                Margin="0,5" />
+
+            <Editor
+                Placeholder="Note Content"
+                Text="{Binding CurrentNote.Content}"
+                BackgroundColor="{StaticResource White}"
+                TextColor="{StaticResource DarkGray}"
+                HeightRequest="150"
+                Margin="0,5" />
+
+            <StackLayout Orientation="Horizontal" Spacing="10">
+                <Button
+                    Command="{Binding SaveNoteCommand}"
+                    Text="Save Note"
+                    BackgroundColor="{StaticResource PrimaryGreen}"
+                    TextColor="{StaticResource White}"
+                    HorizontalOptions="FillAndExpand" />
+                <Button
+                    Command="{Binding NewNoteCommand}"
+                    Text="Clear"
+                    BackgroundColor="{StaticResource LightGreen}"
+                    TextColor="{StaticResource White}"
+                    HorizontalOptions="FillAndExpand" />
+            </StackLayout>
+        </StackLayout>
+
+        <!-- Notes List Section -->
+        <CollectionView
+            Grid.Row="1"
+            ItemsSource="{Binding Notes}"
+            SelectionMode="Single">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="note:Note">
+                    <Frame
+                        Padding="15"
+                        Margin="0,0,0,10"
+                        CornerRadius="8"
+                        HasShadow="True"
+                        BackgroundColor="{StaticResource White}">
+                        <StackLayout Spacing="8">
+                            <StackLayout Spacing="5">
+                                <Label
+                                    FontSize="18"
+                                    FontAttributes="Bold"
+                                    Text="{Binding Title}"
+                                    TextColor="{StaticResource PrimaryGreen}" />
+                                <Label
+                                    FontSize="14"
+                                    Text="{Binding Content}"
+                                    TextColor="{StaticResource DarkGray}"
+                                    LineBreakMode="TailTruncation"
+                                    MaxLines="2" />
+                                <Label
+                                    FontSize="12"
+                                    Text="{Binding ModifiedDate, StringFormat='{0:MMM dd, yyyy HH:mm}'}"
+                                    TextColor="{StaticResource MediumGray}" />
+                            </StackLayout>
+
+                            <StackLayout Orientation="Horizontal" Spacing="10" Margin="0,5,0,0">
+                                <Button
+                                    Text="Load"
+                                    BackgroundColor="{StaticResource AccentGreen}"
+                                    TextColor="{StaticResource White}"
+                                    Padding="5,2"
+                                    CornerRadius="6"
+                                    FontSize="12"
+                                    HorizontalOptions="FillAndExpand"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.LoadNoteCommand}"
+                                    CommandParameter="{Binding .}" />
+                                <Button
+                                    Text="Delete"
+                                    BackgroundColor="{StaticResource Red}"
+                                    TextColor="{StaticResource White}"
+                                    Padding="5,2"
+                                    CornerRadius="6"
+                                    FontSize="12"
+                                    HorizontalOptions="FillAndExpand"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DeleteNoteCommand}"
+                                    CommandParameter="{Binding .}" />
+                            </StackLayout>
+                        </StackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+
+</ContentPage>

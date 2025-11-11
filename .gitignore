@@ -1,0 +1,80 @@
+## Visual Studio / .NET general
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.userprefs
+*.DotSettings.user
+
+## Build output
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+artifacts/
+TestResults/
+
+## NuGet
+packages/
+!packages/build/
+!packages/repositories.config
+project.lock.json
+project.fragment.lock.json
+project.nuget.cache
+*.nupkg
+
+## MAUI / Mobile artifacts
+*.apk
+*.aab
+*.apks
+*.ipa
+*.keystore
+*.jks
+
+## iOS/macOS (Xcode)
+*.xcuserstate
+*.xcuserdatad/
+*.xcworkspace/xcuserdata/
+
+## Publishing
+*.pubxml.user
+*.publishsettings
+PublishScripts/
+
+## Logs and temp
+*.log
+logs/
+*.tmp
+*.temp
+*.bak
+*.orig
+
+## OS files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+## Environment and secrets
+.env
+.env.*
+
+## IDEs
+.idea/
+# 保留 .vscode（如需忽略可取消注释下一行）
+# .vscode/
+
+## Node (if any frontend tooling is added later)
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+## Databases and caches
+*.db
+*.sqlite
+*.sqlite3
+
